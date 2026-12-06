@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #021517;
+  --color-wash: #20454c;
+  --color-ink: #ffffff;
+  --color-muted: rgba(255, 255, 255, 0.58);
+  --color-hairline: rgba(255, 255, 255, 0.12);
+  --color-hairline-strong: rgba(255, 255, 255, 0.28);
+
+  --font-sans: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), "Anton", Impact, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #021517;
+    color: #ffffff;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #021517;
+    color: #ffffff;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+
+  * {
+    border-radius: 0px;
+  }
+}
+
+/* Continuous high-frequency archival paper grain overlay */
+.paper-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.048;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+/* Swiss architectural hairline utilities */
+.hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hairline-r {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hairline-l {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hairline-all {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dual-line hover roll-up animation */
+.roll-link {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  line-height: 1.25;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.roll-link-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roll-link-inner > span {
+  display: block;
+  height: 1.25em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.roll-link:hover .roll-link-inner,
+.roll-link:focus-visible .roll-link-inner,
+.group:hover .roll-link-inner,
+.group:focus-visible .roll-link-inner {
+  transform: translateY(-50%);
+}
+
+/* Circular SVG marquee slow rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee-spin {
+  animation: slow-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-spin {
+    animation: none;
+  }
+  .roll-link-inner {
+    transition: none;
+  }
+}
+
+/* Subtle custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #021517;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #20454c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
